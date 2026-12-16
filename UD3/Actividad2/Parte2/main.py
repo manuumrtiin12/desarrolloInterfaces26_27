@@ -6,11 +6,13 @@ from tarjeta_tarea import TarjetaTarea
 
 app = QApplication(sys.argv)
 
+# Crear la ventana principal
 ventana = QWidget()
 ventana.setWindowTitle("Mis tareas")
 
 layout = QVBoxLayout(ventana)
 
+# Crear tres instancias del componente
 tarea1 = TarjetaTarea(
     "Preparar presentación",
     "Crear las diapositivas del proyecto."
@@ -22,10 +24,18 @@ tarea2 = TarjetaTarea(
     "Completada"
 )
 
+tarea3 = TarjetaTarea(
+    "Preparar examen",
+    "Resolver los ejercicios de repaso",
+    "En progreso"
+)
+
+# Añadir las tarjetas a la ventana
 layout.addWidget(tarea1)
 layout.addWidget(tarea2)
+layout.addWidget(tarea3)
 
-ventana.resize(420, 350)
+ventana.resize(420, 450)
 ventana.show()
 
 sys.exit(app.exec())
